@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0 (2026-12-10)
+
+- First release: a forwarding client for the hosted com.heritagedeed/title-search MCP server (v1.1.0). All captured tools are answered locally for tools/list, and every tools/call is forwarded upstream over a streamable-HTTP JSON-RPC session (initialize, notifications/initialized, tools/call, honouring the Mcp-Session-Id header when the upstream issues one).
+- Tools: `list_coverage`, `check_coverage`, `check_address`, `get_sample_report`, `get_terms`, `rest_api_info`, `building_records_lookup`, `title_insurance_premium`, `transfer_tax`, `seller_net_sheet`, `nyc_landlord_lookup`, `hoa_lookup`, `ucc_lien_search`, `superfund_sites_near_address`, `superfund_sites_by_state`, `superfund_states_summary`, `flood_zone_lookup`, `fair_market_rent_by_county`, `fair_market_rent_by_zip`, `radon_lookup`, `radon_by_county`, `radon_state_summary`, `fault_lines_near_address`, `power_lines_near_address`, `tax_appeal_deadlines`, `zoning_lookup`, `recent_sales`, `usda_eligibility_lookup`, `census_tract_lookup`, `opportunity_zone_lookup`, `county_loan_limits`, `national_loan_limits`, `property_history_lookup`, `surplus_funds_search`, `surplus_funds_summary`, `tax_sale_search`, `tax_sale_summary`, `property_tax_rate_by_county`, `property_tax_rates_by_state`, `property_tax_rate_by_zip`, `property_watch_coverage`, `list_products` — the kept captured surface, 42 tools.
+- Upstream results pass through verbatim, including the isError flag; upstream failures surface as `deedledger error:` text results.
+- One bin serves the CLI (one subcommand per tool, plus `--version`) and the stdio MCP server (`mcp` subcommand). The registry record declares no headers on the remote, so no auth header is ever sent.
